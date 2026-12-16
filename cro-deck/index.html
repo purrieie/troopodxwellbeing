@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troopod x Wellbeing Nutrition: Collagen CRO</title>
+<meta name="claude:search" content="A scrolling client deck from Troopod for Wellbeing Nutrition's collagen pages. It walks through the CRO review method, a comparison with five collagen competitors, annotated screenshots of the live product pages and a tap-through phone prototype of a redesigned collagen product page with numbered changes. Dark theme with violet accents, one full screen per slide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A0A0C;--s1:#111116;--s2:#17161E;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#F2F1F6;--soft:#D8D5E3;--mute:#9895A6;--dim:#77748A;--p:#8B6BF7;--p2:#B9A8FF;--ok:#5FD39B;--bad:#F07F6E;--bad2:#FFB4A8;--gold:#F3C55A;--r:18px;--nav:64px;--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}p{margin:0}ul,ol{margin:0;padding:0;list-style:none}button{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(30px,min(3.6vw,6.2vh),58px);line-height:1.04}
+h3{font-size:clamp(18px,2.6vh,22px);line-height:1.2}
+.wrap{width:100%;max-width:1600px;margin:0 auto;padding:0 max(3.4vw,24px)}
+.pp{color:var(--p2)}.mute{color:var(--mute)}
+.tag{font:clamp(13px,1.8vh,15px) "DM Mono",monospace;color:var(--p2);margin-bottom:clamp(8px,1.6vh,14px)}
+.lede{color:var(--mute);font-size:clamp(15px,2.1vh,18px);max-width:64ch;margin-top:clamp(8px,1.6vh,14px);line-height:1.45}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--s1)}
+.src{font:12px "DM Mono",monospace;color:var(--dim);margin-top:clamp(14px,2.6vh,24px);line-height:1.5}
+.num{font-family:"Geist","DM Sans",sans-serif;font-weight:400;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+nav{position:fixed;inset:0 0 auto;z-index:10;background:rgba(10,10,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:flex;align-items:center;font-weight:600;letter-spacing:-.03em;font-size:18px;white-space:nowrap}
+.mark img{height:22px;width:auto;display:block}.sep{width:1px;height:20px;background:var(--line2);margin:0 14px}
+.mark span{color:var(--p2)}
+.count{font:13px "DM Mono",monospace;color:var(--mute);font-variant-numeric:tabular-nums}
+.rail{position:fixed;right:max(1.2vw,10px);top:50%;transform:translateY(-50%);z-index:10;display:grid;gap:10px}
+.rail a{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:all .35s var(--e)}
+.rail a.on{background:var(--p2);height:26px;border-radius:6px}
+.sbar{position:fixed;left:0;top:var(--nav);height:2px;z-index:11;background:linear-gradient(90deg,var(--p),var(--p2));width:0;transition:width .5s var(--e)}
+.screen{min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + 3vh) 0 4vh;position:relative;overflow:hidden}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--e),transform .8s var(--e);transition-delay:calc(var(--d,0)*80ms)}
+.on .rv{opacity:1;transform:none}
+.glow{position:absolute;width:900px;height:620px;left:38%;top:-14%;background:radial-gradient(closest-side,rgba(139,107,247,.24),transparent);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-18%,14%) scale(1.15)}}
+@media (max-width:900px){html{scroll-snap-type:none}.screen{padding-top:calc(var(--nav) + 32px);padding-bottom:64px}.rail,.count{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="#s1"><img src="img/troopod.png" alt="Troopod"><i class="sep"></i>Troo<span>CRO</span>&nbsp;<span class="mute" style="font-weight:400">x Wellbeing Nutrition</span></a>
+  <span class="count" id="count">01 / 08</span>
+</div></nav>
+<div class="sbar" id="sbar"></div>
+<div class="rail" id="rail"></div>
+
+<!-- 1 COVER -->
+<style>
+.word{font-weight:600;letter-spacing:-.035em;line-height:.95;font-size:clamp(46px,min(7vw,12vh),124px);margin:0}
+.word .x{color:var(--p);font-weight:300;margin:0 .12em}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:clamp(16px,3vh,30px);padding-top:clamp(16px,3vh,28px);border-top:1px solid var(--line2)}
+.lead{font-size:clamp(19px,min(1.9vw,3.1vh),27px);line-height:1.3;letter-spacing:-.012em;max-width:36ch}
+.cvq{justify-self:end;text-align:right;max-width:30ch}
+.cvq b{display:block;font-size:clamp(44px,min(5.6vw,9vh),92px);line-height:.9;color:var(--p2)}
+.cvq span{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(22px,4.4vh,44px)}
+.gl{padding:clamp(14px,2.4vh,20px) 20px}
+.gl p{font:12px "DM Mono",monospace;color:var(--mute)}
+.gl b{display:block;font-weight:500;font-size:clamp(16px,2.4vh,20px);margin-top:6px;line-height:1.3}
+.gl.hi{border-color:rgba(139,107,247,.45);background:linear-gradient(170deg,#211A40,var(--s1) 70%)}
+.gl.hi b{color:var(--p2)}
+.goal{margin-top:clamp(22px,4.4vh,44px);max-width:980px}.goal b{font-size:clamp(18px,2.8vh,24px);line-height:1.4}
+@media (max-width:900px){.hero,.glance{grid-template-columns:minmax(0,1fr)}.cvq{justify-self:start;text-align:left}}
+@media (max-width:560px){.word{font-size:38px}.mark .mute{display:none}}
+</style>
+<section class="screen" id="s1" data-t="Cover"><div class="glow"></div><div class="wrap">
+  <p class="tag rv">Collagen pages CRO review · December 2026</p>
+  <h1 class="word rv" style="--d:1">Troopod<span class="x">x</span>Wellbeing Nutrition</h1>
+  <div class="hero">
+    <p class="lead rv" style="--d:2">A product-level review, with the collagen pages as a sample: the questions a collagen buyer asks before paying, and how the page can answer each one.</p>
+    <div class="cvq rv" style="--d:3"><b class="num">8</b><span>questions a collagen buyer asks, each answered on a redesigned product page</span></div>
+  </div>
+  <div class="card gl hi goal rv" style="--d:4"><p>Goal</p><b>Increase conversion on wellbeingnutrition.com by at least 15%, from the same traffic that lands on it today.</b></div>
+</div>
+</div></section>
+
+<!-- 2 SPEED -->
+<style>
+.spd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(24px,4.6vh,48px)}
+.sp{padding:clamp(20px,3.6vh,34px) clamp(20px,2vw,30px)}
+.sp .k{font:12px "DM Mono",monospace;color:var(--p2)}
+.sp .ft{display:flex;align-items:baseline;gap:12px;margin-top:clamp(10px,2vh,18px);flex-wrap:wrap}
+.sp .ft s{text-decoration:none;font-size:clamp(28px,4.6vh,42px);color:var(--dim)}
+.sp .ft i{font-style:normal;color:var(--mute);font-size:24px}
+.sp .ft b{font-size:clamp(48px,9vh,84px);line-height:.9;color:var(--ok)}
+.sp h3{margin-top:clamp(10px,1.8vh,16px)}
+.sp p.d{color:var(--mute);font-size:14.5px;margin-top:6px}
+.dlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.dlv>div{padding:clamp(12px,2vh,16px) 4px 0;border-top:1px solid var(--line2)}
+.dlv p{font:12.5px "DM Mono",monospace;color:var(--p2)}
+.dlv span{display:block;font-size:clamp(14.5px,2vh,16px);color:var(--soft);margin-top:6px;line-height:1.45}
+@media (max-width:900px){.spd,.dlv{grid-template-columns:minmax(0,1fr)}}
+sup.st{font-size:.45em;vertical-align:super;margin-left:2px;color:var(--mute);font-weight:500}
+.oc{margin-top:16px;border:1px solid rgba(124,227,168,.25);border-radius:18px;background:rgba(124,227,168,.04);padding:clamp(12px,2vh,18px) clamp(16px,2vw,24px)}
+.oh{font:12px "DM Mono",monospace;color:#7CE3A8}
+.og{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.og>div+div{border-left:1px solid var(--line);padding-left:16px}
+.og{grid-template-columns:repeat(3,minmax(0,.8fr)) minmax(0,1.6fr)!important}
+.yoy .yh{display:block;font-size:14px;color:var(--soft);margin:0 0 6px}
+.yoy .yr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:1px 0;border-left:0!important;padding-left:0!important}
+.yoy .yr i{font-style:normal;font-size:13px;color:var(--mute)}
+.yoy .yr b{font-size:14px!important;margin:0;font-weight:600}
+.yoy .yb{display:block;font-size:clamp(30px,5vh,46px);font-weight:600;line-height:1;color:var(--ok);letter-spacing:-.02em}
+.yoy .yh{margin-top:6px!important}
+.yoy .yr b.dn{color:#FF8E8E}
+.yoy small{display:block;font-size:12px;color:var(--mute);margin-top:4px;line-height:1.35}
+.og b{display:block;font-size:clamp(30px,5vh,46px);font-weight:600;line-height:1;color:var(--ok);letter-spacing:-.02em}
+.og span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.35}.og small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.fx2{margin-top:12px;font-size:13.5px;color:var(--mute);line-height:1.5}.fx2 b{color:var(--soft);font-weight:500}
+@media (max-width:900px){.og{grid-template-columns:repeat(2,minmax(0,1fr))!important}.yoy{grid-column:1/-1}.og div+div{border-left:0;padding-left:0}}
+@media (min-width:901px) and (max-height:820px){#s2 .sp{padding:14px 20px}#s2 .sp .ft b{font-size:46px}#s2 .sp p.d{display:none}#s2 h2{font-size:clamp(30px,5.4vh,44px)}.spd{margin-top:16px}}
+</style>
+<section class="screen" id="s2" data-t="Work so far"><div class="wrap">
+  <p class="tag rv">Work so far with Wellbeing Nutrition</p>
+  <h2 class="rv" style="--d:1">The store is <span class="pp">30% faster</span> on mobile, and more shoppers stay</h2>
+  <div class="spd">
+    <div class="card sp rv" style="--d:2"><p class="k">Speed Index · sitewide average</p><div class="ft num"><s>15.3s</s><i>→</i><b>10.8s<sup class="st">*</sup></b></div><h3>30% faster</h3><p class="d">61 URLs: homepage, 27 collection and 33 product pages</p></div>
+    <div class="card sp rv" style="--d:3"><p class="k">Performance score · sitewide</p><div class="ft num"><s>25.2</s><i>→</i><b>41.8<sup class="st">*</sup></b></div><h3>Up 66%</h3><p class="d">Mobile, PageSpeed Insights</p></div>
+    <div class="card sp rv" style="--d:4"><p class="k">Speed Index · product pages</p><div class="ft num"><s>15.2s</s><i>→</i><b>11.4s<sup class="st">*</sup></b></div><h3>25% faster</h3><p class="d">Default product template, 23 pages</p></div>
+  </div>
+  <div class="oc rv" style="--d:5">
+    <p class="oh">What changed for shoppers after launch</p>
+    <div class="og">
+      <div><b class="num">+31%</b><span>Engagement rate</span></div>
+      <div><b class="num">&minus;20%</b><span>Bounce rate</span></div>
+      <div><b class="num">+14%</b><span>Orders per day, same traffic</span></div>
+      <div class="yoy"><b class="num yb">12.1 pts</b><span class="yh">Smaller seasonal drop in conversion, July–September to October</span><div class="yr"><i>2025, before our work</i><b class="num dn">&minus;13.2%</b></div><div class="yr"><i>2026, after our work</i><b class="num">&minus;1.1%</b></div></div>
+    </div>
+  </div>
+  <p class="fx2 rv" style="--d:6"><b>Also fixed:</b> Buy Now no longer waits for the checkout provider · broken add-to-cart tracking event · JavaScript error on the cart and 20+ product pages · 295 theme files reworked</p>
+  <p class="src rv" style="--d:8">* Measured after the TrooPerformance work was completed and went live. Speed: PageSpeed Insights API, mobile; baseline 3 runs per URL, latest 4 runs per URL. Shoppers: Google Analytics, 5 weeks after launch (1 Oct to 4 Nov 2026) against 5 weeks before the work (6 Aug to 9 Sep 2026), at about the same visits a day.</p>
+</div></section>
+
+<!-- 3 PROOF -->
+<style>
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(24px,4.6vh,48px)}
+.case{border:1px solid var(--line);border-radius:22px;background:linear-gradient(170deg,#17142A,var(--s1) 60%);padding:clamp(20px,3.4vh,32px) clamp(20px,2.4vw,34px);display:flex;flex-direction:column}
+.ch2{display:flex;align-items:center;gap:14px}
+.ch2 b{display:block;font-weight:500;font-size:clamp(18px,2.6vh,22px)}
+.ch2 small{display:block;color:var(--mute);font-size:13.5px}
+.ch2 .mth{margin-left:auto;font:12px "DM Mono",monospace;color:var(--p2);border:1px solid rgba(185,168,255,.4);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.ch2 .lg{flex:none;width:46px;height:46px;border-radius:50%}
+.ch2 .frw{display:flex;flex-direction:column;gap:9px;padding:4px 0}
+.ch2 .frw img{height:clamp(15px,2.2vh,19px);width:auto;align-self:flex-start}
+.scope{font:12.5px "DM Mono",monospace;color:var(--mute);margin-top:clamp(14px,2.6vh,24px)}
+.hs b{display:block;font-size:clamp(52px,10vh,96px);line-height:.95;color:var(--ok)}
+.hs span{font-size:clamp(16px,2.3vh,19px);color:var(--soft)}
+.ss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(14px,2.6vh,24px);padding-top:clamp(12px,2.2vh,20px);border-top:1px solid var(--line)}
+.ss b{display:block;font-size:clamp(28px,4.8vh,42px);line-height:1;color:var(--ok)}
+.ss span{font-size:14px;color:var(--mute)}
+.cf{font:11.5px "DM Mono",monospace;color:var(--dim);margin-top:auto;padding-top:clamp(12px,2.2vh,18px)}
+@media (max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="screen" id="s3" data-t="Recent CRO results"><div class="wrap">
+  <p class="tag rv">Recent CRO results</p>
+  <h2 class="rv" style="--d:1">What our last two product page redesigns delivered</h2>
+  <div class="cases">
+    <div class="case rv" style="--d:2">
+      <div class="ch2"><img class="lg" src="img/mia.png" alt="Mia by Tanishq"><div><b>Mia by Tanishq</b><small>Fine jewellery, Tata group</small></div><span class="mth">A/B test</span></div>
+      <p class="scope">Product page redesign</p>
+      <div class="hs"><b class="num">+46.80%</b><span>conversion rate</span></div>
+      <div class="ss"><div><b class="num">+36.09%</b><span>revenue per visit</span></div><div><b class="num">+24.75%</b><span>add-to-bag rate</span></div></div>
+      <p class="cf">Sep to Oct 2026 · Live for all shoppers since 20 Oct 2026</p>
+    </div>
+    <div class="case rv" style="--d:3">
+      <div class="ch2"><div class="frw"><img src="img/fableroom.svg" alt="Fableroom"><small>Premium furniture, UK</small></div><span class="mth">4 weeks after launch</span></div>
+      <p class="scope">Storage product page redesign</p>
+      <div class="hs"><b class="num">+36.7%</b><span>add-to-cart rate</span></div>
+      <div class="ss"><div><b class="num">+27.6%</b><span>conversion rate</span></div><div><b class="num">+7.1%</b><span>revenue per session</span></div></div>
+      <p class="cf">Oct to Nov 2026 · Live on storage pages since 5 Oct 2026</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 METHOD -->
+<style>
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(22px,4.2vh,44px)}
+.node{position:relative;margin:0 9px;border-radius:var(--r);border:1px solid var(--line);background:var(--s1);padding:clamp(16px,2.4vh,22px) 18px;display:flex;flex-direction:column;min-height:clamp(250px,40vh,370px)}
+.node:first-child{margin-left:0}.node:last-child{margin-right:0}
+.node:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:20px;height:2px;background:repeating-linear-gradient(90deg,var(--p2) 0 5px,transparent 5px 10px);background-size:20px 2px;animation:mv 1.6s linear infinite;z-index:2}
+@keyframes mv{to{background-position:20px 0}}
+.node .n{font:12px "DM Mono",monospace;color:var(--p2)}
+.node h3{font-size:clamp(20px,3vh,26px);margin-top:8px}
+.node h3 b{font-weight:500;color:var(--p2)}
+.node .d{color:var(--mute);font-size:14px;line-height:1.4;margin-top:8px}
+.node .v{margin-top:auto;padding-top:14px}
+.node.out{background:linear-gradient(170deg,#241B47,#14112A 70%);border-color:rgba(139,107,247,.5);box-shadow:0 24px 60px -30px rgba(139,107,247,.6)}
+.mph{height:clamp(130px,24vh,225px);border-radius:14px;border:1px solid var(--line2);background:#0C0C11;position:relative;overflow:hidden;padding:12px}
+.mph i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.1);margin-bottom:8px}
+.mph i:nth-child(1){width:100%;height:clamp(40px,8vh,70px);background:rgba(139,107,247,.18)}.mph i:nth-child(2){width:80%}.mph i:nth-child(3){width:45%}.mph i:nth-child(4){width:70%}
+.mph em{position:absolute;left:12px;right:12px;bottom:12px;height:18px;border-radius:999px;background:var(--p);opacity:.7}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--p2);box-shadow:0 0 14px 3px rgba(185,168,255,.6)}
+.on .scan{animation:scan 3s ease-in-out infinite}
+@keyframes scan{0%{top:4%}50%{top:92%}100%{top:4%}}
+.tick{height:clamp(130px,24vh,225px);overflow:hidden;mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+.tick ul{display:grid;gap:6px}
+.on .tick ul{animation:roll 16s linear infinite}
+@keyframes roll{to{transform:translateY(-50%)}}
+.tick li{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--soft);background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;white-space:nowrap}
+.tick li span{overflow:hidden;text-overflow:ellipsis}
+.tick li b{font-weight:500}.tick .f{color:var(--bad)}.tick .p{color:var(--ok)}
+.qs{display:grid;gap:7px}
+.qs span{font-size:13px;background:#15141C;border:1px solid var(--line);border-radius:10px 10px 10px 3px;padding:7px 11px;color:var(--soft);opacity:.45}
+.on .qs span{animation:ping2 10s infinite}
+.on .qs span:nth-child(2){animation-delay:2s}.on .qs span:nth-child(3){animation-delay:4s}.on .qs span:nth-child(4){animation-delay:6s}.on .qs span:nth-child(5){animation-delay:8s}
+@keyframes ping2{0%,100%{opacity:.45}10%,35%{opacity:1;border-color:var(--p2)}}
+.rcl{display:grid;gap:clamp(5px,1vh,8px)}
+.rcl div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--soft)}
+.rcl i{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
+.rcl u{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--p),var(--p2));transition:width 1.1s var(--e);transition-delay:calc(var(--k)*90ms + .5s)}
+.on .rcl u{width:var(--w)}
+.rcn{font:11px "DM Mono",monospace;color:var(--dim);margin-top:10px;line-height:1.4}
+.fx{display:grid;gap:7px}
+.fx li{display:flex;align-items:center;gap:8px;font-size:13px;color:#E7E4F2;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.fx li b{font:500 10.5px "DM Mono",monospace;padding:2px 6px;border-radius:5px;background:rgba(240,127,110,.18);color:var(--bad2);flex:none;white-space:nowrap}
+.fx li b.p1{background:rgba(243,197,90,.16);color:var(--gold)}
+.strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;margin-top:clamp(20px,4vh,40px);font-size:clamp(14px,2vh,16px);color:var(--soft)}
+.strip>span{display:inline-flex;align-items:center;gap:8px}
+.strip .dash{flex:0 0 40px;height:2px;background:repeating-linear-gradient(90deg,var(--p2) 0 5px,transparent 5px 10px);background-size:20px 2px;animation:mv 1.6s linear infinite}
+.loop{width:20px;height:20px;flex:none}
+.on .loop{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (min-width:901px) and (max-height:800px){.node{min-height:0}}
+@media (max-width:1100px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.node:nth-child(3)::after{display:none}.node{margin:0 8px!important;min-height:0}}
+@media (max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}.node{margin:0 0 14px!important}.node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;width:2px;height:14px;background:var(--p2)}.node:nth-child(3)::after{display:block}}
+</style>
+<section class="screen" id="s4" data-t="How TrooCRO works"><div class="wrap">
+  <p class="tag rv">How our CRO agent works</p>
+  <h2 class="rv" style="--d:1">TrooCRO checks every page <span class="pp">against 1,000+ signals</span></h2>
+  <p class="lede rv" style="--d:2">Signals derived from experiments across 100+ brands. Shown here with what it read on the collagen pages.</p>
+  <div class="pipe">
+    <div class="node rv" style="--d:2"><span class="n">01</span><h3>Reads the page</h3><p class="d">On a phone, like a shopper, with every tab and pop-up opened</p>
+      <div class="v"><div class="mph"><i></i><i></i><i></i><i></i><em></em><span class="scan"></span></div></div></div>
+    <div class="node rv" style="--d:3"><span class="n">02</span><h3><b>1,000+</b> signals</h3><p class="d">Pass or fail, with proof</p>
+      <div class="v"><div class="tick"><ul id="tick"></ul></div></div></div>
+    <div class="node rv" style="--d:4"><span class="n">03</span><h3>Shopper barriers</h3><p class="d">The doubt each failure leaves</p>
+      <div class="v"><div class="qs"><span>Will it taste fishy?</span><span>Is this proven for this product?</span><span>When will I see results?</span><span>How many jars do I need?</span><span>Is it safe if I'm pregnant?</span></div></div></div>
+    <div class="node rv" style="--d:5"><span class="n">04</span><h3><b>8</b> root causes</h3><p class="d">So we fix causes, not symptoms</p>
+      <div class="v"><div class="rcl" id="rcl"></div><p class="rcn">Share of all failed signals across TrooCRO audits</p></div></div>
+    <div class="node out rv" style="--d:6"><span class="n">05</span><h3>Ranked changes</h3><p class="d">Highest priority first</p>
+      <div class="v"><ul class="fx"><li><b>Must fix</b>Research and a named expert</li><li><b>Must fix</b>Review detail</li><li><b>Must fix</b>Bone, joint, gut wording</li><li><b class="p1">Fix next</b>The priced 12-week course</li><li><b class="p1">Fix next</b>Which collagen is for me</li></ul></div></div>
+  </div>
+  <div class="strip rv" style="--d:7"><span>+ five competitors walked the same way</span><i class="dash"></i><span class="pp">Claims checked against the papers they cite</span><i class="dash"></i><span><svg class="loop" viewBox="0 0 24 24" fill="none" stroke="#5FD39B" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>Every test result goes back into the agent</span></div>
+</div></section>
+
+<!-- 5 NARROWING -->
+<style>
+.nar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(24px,4.6vh,48px);align-items:end}
+.ns .lv b{display:block;font-size:clamp(34px,6vh,58px);line-height:.95}
+.ns .lv span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.3;min-height:2.6em}
+.ns .bar{margin-top:12px;height:var(--h);border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,rgba(139,107,247,.55),rgba(139,107,247,.12));border:1px solid rgba(185,168,255,.35);transform-origin:bottom;transform:scaleY(.05);transition:transform 1.1s var(--e);transition-delay:calc(var(--k)*110ms + .2s)}
+.on .ns .bar{transform:none}
+.ns.end .bar{background:linear-gradient(180deg,#9B80FA,#6A47E6);border-color:#C9B8FF}
+
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(20px,3.6vh,34px)}
+.also div{padding:clamp(12px,2vh,18px) 20px}
+.also b{display:block;font-size:clamp(28px,4.6vh,40px);line-height:1}
+.also span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+@media (max-width:900px){.nar{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.also{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="screen" id="s5" data-t="How we ran it"><div class="wrap">
+  <p class="tag rv">How we ran it for the collagen pages</p>
+  <h2 class="rv" style="--d:1">From 1,000+ signals <span class="pp">to 12 buyer questions</span></h2>
+  <div class="nar"> <div class="ns rv" style="--d:2"><div class="lv"><b class="num">1,000+</b><span>signals in the TrooCRO library</span></div><div class="bar" style="--h:clamp(160px,28vh,260px);--k:0"></div></div> <div class="ns rv" style="--d:3"><div class="lv"><b class="num">58</b><span>signals that matter for a collagen buyer</span></div><div class="bar" style="--h:clamp(120px,21vh,195px);--k:1"></div></div> <div class="ns rv" style="--d:4"><div class="lv"><b class="num">40</b><span>questions a collagen buyer asks before buying</span></div><div class="bar" style="--h:clamp(94px,16.5vh,152px);--k:2"></div></div> <div class="ns hi rv" style="--d:5"><div class="lv"><b class="num">28</b><span>left unanswered or unclear on the page</span></div><div class="bar" style="--h:clamp(70px,12vh,112px);--k:3"></div></div> <div class="ns end rv" style="--d:6"><div class="lv"><b class="num">12</b><span>highest-priority questions, fixed first</span></div><div class="bar" style="--h:clamp(38px,6.4vh,60px);--k:4"></div></div> </div> <div class="also">
+    <div class="card rv" style="--d:7"><b class="num">280</b><span>review entries read across four collagen products</span></div>
+    <div class="card rv" style="--d:8"><b class="num">6</b><span>result claims on the page, like “wrinkles reduced”, checked against the studies they cite</span></div>
+    <div class="card rv" style="--d:9"><b class="num">5</b><span>competitors walked on the same phone journey</span></div>
+  </div>
+  <p class="src rv" style="--d:9">Funnel, conversion and order value were not measured: no analytics access for this review. Of the 40 buyer questions, 13 get no answer on the page and 15 get an unclear or conflicting one.</p>
+</div></section>
+
+<!-- 7 BUYER QUESTIONS -->
+<style>
+.qsum{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;color:var(--soft)}.qsum b{font-weight:600}
+.qst{font:500 11px "DM Mono",monospace;border-radius:999px;padding:3px 9px;border:1px solid;white-space:nowrap;justify-self:start}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);margin-top:clamp(12px,2.2vh,20px)}.pgrid .pc2{gap:6px;padding:clamp(10px,1.6vh,16px) clamp(12px,1.3vw,18px)}.pn{font:500 11px "DM Mono",monospace;font-style:normal;color:var(--p2);margin-right:8px;vertical-align:2px}.pgrid .pch h3{font-size:clamp(16px,2.3vh,19px)}.pgrid .pch p{margin-top:2px;font-size:12.5px}
+@media (min-width:901px) and (max-height:960px){#s7 h2{font-size:clamp(28px,4.6vh,40px)}#s7 .pgrid .pch p{display:block;font-size:11.5px;margin-top:1px;line-height:1.35}#s7 .pgrid{margin-top:10px}}
+@media (min-width:901px) and (max-height:820px){#s7 .pgrid .pc2{padding:8px 14px;gap:3px}#s7 .pgrid .pch h3{font-size:15.5px}}
+
+#s7 .pgrid{gap:clamp(12px,1.4vw,18px)}
+#s7 .pgrid .pc2{background:transparent;border:0;border-top:1px solid var(--line2);border-radius:0;padding:clamp(10px,1.6vh,14px) 0 0;display:grid;grid-template-rows:auto 1fr 1fr;gap:0}
+#s7 .pgrid .pch{padding-bottom:6px}
+#s7 .pgrid .pch .fear em{color:var(--mute)}
+#s7 .pn{color:var(--mute)}
+#s7 .qr{display:block;border-top:1px solid var(--line);padding:8px 0 6px}
+#s7 .qr b{font-size:clamp(13.5px,1.9vh,15px)}
+#s7 .qmeta{font:500 10.5px "DM Mono",monospace;color:var(--mute);margin-top:3px;display:flex;align-items:center;gap:6px}
+#s7 .qhp{color:var(--dim)}
+#s7 .qd{width:7px;height:7px;border-radius:50%;flex:none;background:#D9B36A}#s7 .qd.na{background:#E07A7A}
+#s7 .qtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#s7 .qtop .qmeta{margin-top:0;white-space:nowrap;flex:none}
+#s7 .qr p{margin-top:3px}
+#s7 .qr .bb{color:var(--mute)}#s7 .qr .bb em{color:var(--soft)}
+#s7 .qsum b{color:var(--ink,#fff)!important}
+
+#s7 .pq4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(18px,3.6vh,34px)}
+#s7 .pq{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vh,24px) clamp(18px,1.8vw,26px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,2vw,28px);align-items:start}
+#s7 .pqn{font:500 11px "DM Mono",monospace;color:var(--p2)}
+#s7 .pq h3{font-size:clamp(18px,2.7vh,22px);font-weight:500;margin-top:6px}
+#s7 .pqf{font-size:13.5px;color:var(--mute);margin-top:6px;line-height:1.45}
+#s7 .pq ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+#s7 .pq li{padding:10px 0}#s7 .pq li+li{border-top:1px solid var(--line)}#s7 .pq li:first-child{padding-top:2px}
+#s7 .pq li b{display:block;font-weight:400;font-size:clamp(15px,2.2vh,17px);line-height:1.35;color:var(--ink)}
+#s7 .pqs{display:flex;align-items:center;gap:7px;margin-top:6px;font:500 11px "DM Mono",monospace;color:var(--mute)}
+#s7 .qd{width:7px;height:7px;border-radius:50%;flex:none;background:#D9B36A;display:inline-block}#s7 .qd.na{background:#E07A7A}
+@media (min-width:901px) and (max-height:820px){#s7 .pq4{margin-top:14px}#s7 .pq{padding:14px 20px}#s7 .pq li{padding:7px 0}#s7 .pq li:first-child{padding-top:0}#s7 .pq li b{font-size:14.5px}#s7 .pqs{margin-top:4px}}
+@media (max-width:1100px){#s7 .pq{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media (max-width:900px){#s7 .pq4{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.qtg{display:grid;gap:5px;justify-items:start}.qst.hp{color:var(--p2);border-color:rgba(160,140,255,.45);font-size:10px;padding:2px 7px}.qst.pa{color:#F2C46B;border-color:rgba(242,196,107,.45)}.qst.na{color:#FF8E8E;border-color:rgba(255,142,142,.45)}
+.pcols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,1.6vw,22px);margin-top:clamp(14px,2.6vh,24px);align-items:stretch}
+.pc2{align-content:start}
+.pc2{border:1px solid var(--line);border-radius:18px;background:var(--s1);padding:clamp(14px,2.2vh,20px) clamp(14px,1.6vw,20px);display:grid;gap:8px}
+.pch h3{font-size:clamp(18px,2.6vh,22px);font-weight:500}.pch p{font-size:13.5px;color:var(--mute);margin-top:3px;line-height:1.4}
+.pch .fear em{font-style:normal;font:500 11px "DM Mono",monospace;color:var(--p2);margin-right:6px}
+.qr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:9px}
+.qr .bb{margin-top:4px;color:var(--soft)}.qr .bb em{font-style:normal;font:500 10.5px "DM Mono",monospace;color:#7CE3A8;margin-right:6px}
+.qr b{display:block;font-weight:500;font-size:clamp(14px,1.95vh,15.5px);line-height:1.3}.qr p{font-size:clamp(12px,1.65vh,13px);color:var(--mute);line-height:1.4;margin-top:3px}
+@media (min-width:901px) and (max-height:820px){#s7 h2{font-size:clamp(28px,4.8vh,38px)}#s7 .tag{display:none}.pch p{display:none}.pcols{margin-top:10px}.qr{padding-top:5px;gap:10px}.pc2{gap:4px;padding:10px 14px}.qr b{font-size:13.5px}.qr p{font-size:11.5px;margin-top:2px}}
+@media (max-width:900px){.pcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="screen" id="s7" data-t="The buyer's questions"><div class="wrap">
+  <p class="tag rv">The twelve highest-priority questions, chosen from the 28</p>
+  <h2 class="rv" style="--d:1">Four kinds of collagen buyer, <span class="pp">and the questions the page leaves open</span></h2>
+  <div class="qsum rv" style="--d:1"><span>All twelve are high priority. <b>8</b> get no answer on the page, <b>4</b> an unclear one.</span></div>
+  <div class="pq4"><div class="pq rv" style="--d:2"><div class="pqh"><span class="pqn">01</span><h3>New to collagen</h3><p class="pqf">Saw an ad and wants better skin. Has never taken a supplement like this.</p></div><ul><li><b>“Which pack should I start with?”</b><span class="pqs"><i class="qd na"></i>Absent</span></li><li><b>“How long before I see results?”</b><span class="pqs"><i class="qd pa"></i>Unclear</span></li><li><b>“Can I get my money back if it does not work?”</b><span class="pqs"><i class="qd na"></i>Absent</span></li></ul></div><div class="pq rv" style="--d:3"><div class="pqh"><span class="pqn">02</span><h3>Cautious buyer</h3><p class="pqf">Reads every label. Worried about side effects and the fishy taste of marine collagen.</p></div><ul><li><b>“Is it safe to take every day, and are there side effects?”</b><span class="pqs"><i class="qd pa"></i>Unclear</span></li><li><b>“Does it smell or taste like fish?”</b><span class="pqs"><i class="qd pa"></i>Unclear</span></li><li><b>“Is it safe with a condition like thyroid, kidney or diabetes?”</b><span class="pqs"><i class="qd na"></i>Absent</span></li></ul></div><div class="pq rv" style="--d:4"><div class="pqh"><span class="pqn">03</span><h3>Proof seeker</h3><p class="pqf">Has seen big collagen claims before. Trusts buyers like her more than the brand.</p></div><ul><li><b>“Will it actually work for me?”</b><span class="pqs"><i class="qd pa"></i>Unclear</span></li><li><b>“Have other people switched to Wellbeing?”</b><span class="pqs"><i class="qd na"></i>Absent</span></li><li><b>“Do doctors or dermatologists recommend it?”</b><span class="pqs"><i class="qd na"></i>Absent</span></li></ul></div><div class="pq rv" style="--d:5"><div class="pqh"><span class="pqn">04</span><h3>Brand switcher</h3><p class="pqf">Already takes HK Vitals, Plix or Vital Proteins. Needs a reason to change jars.</p></div><ul><li><b>“Why is Wellbeing better than the collagen I take now?”</b><span class="pqs"><i class="qd na"></i>Absent</span></li><li><b>“Is it more expensive per gram?”</b><span class="pqs"><i class="qd na"></i>Absent</span></li><li><b>“Can I switch straight from my current collagen?”</b><span class="pqs"><i class="qd na"></i>Absent</span></li></ul></div></div>
+</div></section>
+
+<!-- 8 PROTOTYPE -->
+<style>
+#s8 .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,3.4vw,56px);align-items:center}
+.ph-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone{width:min(330px,86vw);height:clamp(520px,78vh,700px);border-radius:42px;border:1px solid var(--line2);background:#050507;padding:10px;box-shadow:0 40px 90px -40px rgba(139,107,247,.75);position:relative}
+.scr{height:100%;border-radius:33px;overflow:hidden;background:#fff;color:#1B1B22;position:relative;display:flex;flex-direction:column}
+.sc{flex:1;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:none;font-size:12.5px;line-height:1.4}
+.sc::-webkit-scrollbar{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #EEE;font:600 11px "DM Sans";letter-spacing:.02em;color:#123}
+.top i{font-style:normal;color:#888;font-weight:400}
+.blk{position:relative;padding:12px 14px;border-bottom:1px solid #F0F0F3}
+.blk.on2{animation:hl 1.6s var(--e)}
+@keyframes hl{0%,60%{background:rgba(139,107,247,.16)}100%{background:transparent}}
+.jar{display:block;width:100%;height:auto;border-radius:12px;background:#F4F6F8}
+.pt{font:600 15px/1.25 "DM Sans";margin-top:10px;color:#111}
+.sub{color:#555;margin-top:3px}
+.rt{display:flex;gap:6px;align-items:center;margin-top:6px;font-weight:600}
+.rt u{color:#6A47E6;font-weight:500;text-decoration:none}
+.bx{border:1px solid #E6E3F2;border-radius:12px;padding:10px;background:#FAF9FF}
+.bx h5{margin:0 0 6px;font:600 12.5px "DM Sans";color:#2A1F5C}
+.ty{display:inline-block;font:500 9.5px "DM Mono";padding:2px 6px;border-radius:5px;background:#EDE8FF;color:#4B33B8;margin-bottom:6px}
+.rs{display:grid;gap:6px}
+.rs div{background:#fff;border:1px solid #ECEAF4;border-radius:9px;padding:7px 8px}
+.rs b{display:block;font-weight:600;font-size:11.5px}
+.rs span{display:block;color:#666;font-size:11px}
+.rs a{color:#6A47E6;font-size:11px;font-weight:600}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tl div{border-radius:9px;background:#fff;border:1px solid #ECEAF4;padding:7px}
+.tl b{display:block;font-size:11.5px}
+.sk{display:block;height:6px;border-radius:4px;background:#E8E6EF;margin-top:5px}
+.sk.s{width:60%}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pk div{border:1px solid #E1DEEA;border-radius:10px;padding:7px 8px;position:relative}
+.pk div.sel{border:2px solid #6A47E6;background:#F6F3FF}
+.pk b{display:block;font-size:12px}
+.pk span{display:block;color:#666;font-size:10.5px}
+.pk em{display:block;font-style:normal;font-weight:700;color:#2A1F5C;font-size:12px;margin-top:2px}
+.pk small{position:absolute;top:-8px;left:8px;font:600 9px "DM Sans";background:#6A47E6;color:#fff;border-radius:999px;padding:1px 7px}
+.note{color:#666;font-size:10.5px;margin-top:6px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.btns span{display:grid;place-items:center;height:34px;border-radius:6px;font:600 11px "DM Sans";letter-spacing:.06em;border:1px solid #111}
+.btns span:last-child{background:#111;color:#fff}
+.sf{margin-top:0;border-radius:12px;background:#FFF6E8;border:1px solid #F3D9A8;padding:10px 11px;font-size:11px;color:#5A3D00}
+.lab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lab span{color:#555;font-size:11px}
+.lab a{font-size:11px;font-weight:600;color:#6A47E6;white-space:nowrap}
+.ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.ch span{font-size:10.5px;border:1px solid #DDD;border-radius:999px;padding:3px 8px}
+.ch span.sel{border-color:#6A47E6;background:#F1ECFF;color:#4B33B8;font-weight:600}
+.ans{margin-top:7px;font-size:11px;color:#444}
+.ex{display:flex;gap:9px;align-items:center}
+.ex>i{flex:none;width:34px;height:34px;border-radius:50%;background:#E8E6EF}
+.ex div{flex:1}
+.ex div b{display:block}
+.sb{display:grid;grid-template-columns:18px 1fr;gap:6px;align-items:center;font-size:10.5px;color:#555;margin-top:3px}
+.sb i{display:block;height:6px;border-radius:4px;background:#E8E6EF}
+.rv2{margin-top:8px;border:1px solid #ECEAF4;border-radius:9px;padding:7px 8px}
+.rv2 .w{display:inline-block;font:600 9.5px "DM Sans";background:#E9F8F0;color:#17734A;border-radius:5px;padding:2px 6px}
+.qn{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:4px;overflow-x:auto;scrollbar-width:none;padding:7px 8px;background:rgba(255,255,255,.96);border-bottom:1px solid #F0F0F3}
+.qn::-webkit-scrollbar{display:none}
+.qn button{flex:none;font:600 9px "DM Sans";border:1px solid #E1DEEA;border-radius:999px;padding:4px 6px;background:#fff;color:#4B33B8;cursor:pointer}
+.kf{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.kf div{border:1px solid #EEECF4;border-radius:8px;padding:5px 7px;background:#FAFAFC}
+.kf b{display:block;font-size:11.5px;color:#111}.kf span{display:block;font-size:9.5px;color:#777}
+.rt a{color:#4B33B8;text-decoration:underline;cursor:pointer;font-weight:600}
+.pk div{cursor:pointer}
+.sticky{grid-template-columns:1fr 1fr!important}
+.sticky p{grid-column:1/-1;margin:0 0 2px;font:500 10px "DM Sans";color:#444;display:flex;justify-content:space-between}
+.sticky p b{color:#2A1F5C}
+.sticky p span{display:inline;height:auto;border:0;border-radius:0;font:500 10px "DM Sans";letter-spacing:0;background:none!important;color:#444!important}
+.lab{padding-right:26px}
+.h5{margin:0;font:600 12.5px "DM Sans"}
+.tg{text-decoration:none;display:inline-block;font:600 9px "DM Sans";background:#F1ECFF;color:#4B33B8;border-radius:4px;padding:0 5px;margin-right:4px}
+.tl2{display:grid;gap:5px;margin-top:7px}.tl2 div{display:grid;grid-template-columns:78px 1fr;gap:6px;align-items:baseline;border-left:2px solid #6A47E6;padding-left:8px}.tl2 b{font-size:11.5px}.tl2 span{font-size:11px;color:#555}
+.tq{display:grid;gap:5px;margin-top:8px}.tq div{border:1px solid #EEECF4;border-radius:8px;padding:5px 8px;font-size:11px;color:#333;background:#FAFAFC}.tq b{color:#E0A100;font-size:10px;margin-right:4px}
+.cq{display:flex;align-items:center;gap:6px;font:700 9.5px "DM Sans";letter-spacing:.08em;text-transform:uppercase;color:#6A47E6;margin:0 0 8px}
+.big{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.big b{font:700 26px "DM Sans";color:#2A1F5C;letter-spacing:-.02em}.big span{font-size:11px;color:#555;line-height:1.3}
+.st2{display:grid;gap:5px}.st2 div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #EEECF4;border-radius:9px;padding:7px 9px;font-size:11px}.st2 div b{font-size:11.5px}
+.tag2{font:600 8.5px "DM Sans";background:#F1ECFF;color:#4B33B8;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.tlh{display:grid;grid-template-columns:repeat(3,1fr);position:relative;margin-top:4px}
+.tlh:before{content:"";position:absolute;left:16%;right:16%;top:9px;height:2px;background:linear-gradient(90deg,#D9D2F5,#6A47E6)}
+.tlh div{text-align:center;position:relative}.tlh i{display:block;width:12px;height:12px;border-radius:50%;margin:3px auto 6px;background:#fff;border:2px solid #B7A8EE}.tlh div:last-child i{background:#6A47E6;border-color:#6A47E6}
+.tlh b{display:block;font-size:11.5px}.tlh span{display:block;font-size:10px;color:#666;line-height:1.3;margin-top:1px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tiles div{border:1px solid #EEECF4;border-radius:10px;background:#FAFAFC;padding:8px 4px;text-align:center}
+.tiles svg{width:20px;height:20px;color:#6A47E6;display:block;margin:0 auto 4px}
+.tiles b{display:block;font-size:10.5px;line-height:1.2}.tiles span{display:block;font-size:9px;color:#777;margin-top:1px}
+.vid{display:flex;gap:9px;align-items:center;margin-top:6px;border-radius:10px;background:#1B1530;color:#fff;padding:9px 10px}.vid i{flex:none;width:26px;height:26px;border-radius:50%;background:#6A47E6;display:grid;place-items:center;font-style:normal;font-size:10px}.vid b{display:block;font-size:11px}.vid span{display:block;font-size:9.5px;color:#C9C0EE}
+.rvb em{display:block;font-style:normal;font:600 9px "DM Sans";color:#4B33B8;margin-top:4px;border-left:2px solid #6A47E6;padding-left:5px}
+.rvb{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}.rvb div{border-radius:10px;padding:7px 8px;font-size:10.5px;line-height:1.3;background:#F6F4FB}.rvb small{display:block;font-size:9px;color:#E0A100;margin-bottom:2px}
+.sl{display:grid;gap:4px}.sl div{display:grid;grid-template-columns:22px 1fr;gap:7px;align-items:center;font-size:11px;line-height:1.3}
+.sl svg{width:16px;height:16px;color:#B45309}
+.bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.bdg div{border-radius:10px;background:#EEF8F1;padding:7px 5px;text-align:center}.bdg b{display:block;font-size:12px;color:#14532D}.bdg span{display:block;font-size:9px;color:#3F6B4F;line-height:1.25;margin-top:1px}
+.lk{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:10.5px;color:#666}.lk a{color:#6A47E6;font-weight:600}
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:5px}.gp div{border:1px solid #EEECF4;border-radius:10px;padding:7px 8px}.gp div.sel{border:2px solid #6A47E6;background:#F6F3FF}.gp span{display:block;font-size:9.5px;color:#777}.gp b{display:block;font-size:11.5px;margin-top:1px}
+.rbig{display:flex;align-items:center;gap:10px}.rbig>b{font:700 26px "DM Sans";color:#2A1F5C}.rbig div{flex:1}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border-top:1px solid #ECEAF2;border-bottom:1px solid #ECEAF2;padding:10px 0}
+.spec div{text-align:center;border-left:1px solid #ECEAF2}.spec div:first-child{border-left:0}
+.spec b{display:block;font:700 16px "DM Sans";color:#2A1F5C;letter-spacing:-.01em}
+.spec span{display:block;font:500 8.5px "DM Sans";letter-spacing:.06em;text-transform:uppercase;color:#8A879A;line-height:1.35;margin-top:3px}
+.orig{margin:8px 0 0;font:400 10.5px "DM Sans";color:#666;text-align:center;line-height:1.4}
+.sticky{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px 12px;border-top:1px solid #EEE;background:#fff}
+.sticky span{display:grid;place-items:center;height:32px;border-radius:6px;font:600 10.5px "DM Sans";letter-spacing:.05em;border:1px solid #111}
+.sticky span:last-child{background:#111;color:#fff}
+.dot{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--p);color:#fff;font:600 11px "DM Mono";display:grid;place-items:center;box-shadow:0 0 0 3px rgba(139,107,247,.25);cursor:pointer;border:0;padding:0}
+.ctl{display:flex;gap:8px}
+.ctl button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--s1);cursor:pointer;font-size:14px}
+.ctl button:hover{border-color:var(--p2)}
+.ctl button:focus-visible,.pl button:focus-visible,.dot:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.right{min-width:0}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:clamp(16px,3vh,28px)}
+.pl button{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;text-align:left;padding:clamp(9px,1.5vh,13px) 14px;border:1px solid var(--line);border-radius:14px;background:var(--s1);cursor:pointer;transition:border-color .3s,background .3s}
+.pl button.act{border-color:rgba(139,107,247,.7);background:linear-gradient(170deg,#241B47,#14112A 70%)}
+.pl button i{width:26px;height:26px;border-radius:50%;background:var(--p);display:grid;place-items:center;font:500 12px "DM Mono";font-style:normal}
+.pl b{display:block;font-weight:500;font-size:clamp(14px,1.9vh,15.5px);line-height:1.25}
+.pl span{display:block;color:var(--mute);font-size:12.5px;margin-top:3px;line-height:1.4}
+.pl small{display:block;font:11px "DM Mono",monospace;color:var(--p2);margin-top:4px}
+.map{margin-top:12px;font-size:13px;color:var(--mute);line-height:1.5}
+.map b{color:var(--soft);font-weight:500}
+@media (max-width:1000px){#s8 .wrap{grid-template-columns:minmax(0,1fr)}.ph-col{order:2}.pl{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1001px) and (max-height:820px){.pl span{display:none}}
+
+/* Wellbeing Nutrition house style for the phone page */
+.scr.wb{font-family:"DM Sans",system-ui,sans-serif;color:#1A1818;--wb-blue:#E6F0F8;--wb-teal:#7EA4B1;--wb-green:#2C7468;--wb-ink:#1A1818}
+.wb .sc{font-size:12px}
+.wbh{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid #EEE;background:#fff}
+.wbh img{width:38px;height:auto;display:block}.wbh>div{display:flex;gap:12px}.wbh svg{width:18px;height:18px}
+.wb .qn{background:#fff}.wb .qn button{border-radius:0;border-color:#1A1818;color:#1A1818;font-weight:500;letter-spacing:.02em}
+.bcr{margin:0 0 8px;font-size:9px;color:#595959}
+.wb .jar{border-radius:0;background:#fff}
+.gdots{display:flex;justify-content:center;gap:4px;margin-top:6px}.gdots i{width:5px;height:5px;border-radius:50%;background:#D5D5D5}.gdots i.on{background:#1A1818}
+.wb .pt{font:600 17px/1.25 "DM Sans";color:#1A1818;margin-top:12px}
+.wsub{margin:4px 0 0;font:italic 500 12.5px/1.35 "Playfair Display",Georgia,serif;color:#7EA4B1}
+.wb .rt{font-weight:500}.stars{color:#1A1818;letter-spacing:1px;font-size:11px}
+.wb .rt a{color:#1A1818}
+.wb .spec{border-color:#E3E3E3;background:#fff}.wb .spec div{border-color:#E3E3E3}.wb .spec b{color:#1A1818;font-weight:600}
+.wb .orig{color:#7EA4B1;font:italic 500 11.5px "Playfair Display",Georgia,serif}
+.wb .cq{font:italic 500 15px/1.2 "Playfair Display",Georgia,serif;letter-spacing:0;text-transform:none;color:#1A1818;margin-bottom:10px}
+.wb .blk{padding:16px 14px;border-bottom:1px solid #EFEFEF}
+.wb .pk div{border:1px solid #CFCFCF;border-radius:0;padding:8px 9px}
+.wb .pk div.sel{border:1.5px solid #1A1818;background:#fff}
+.wb .pk b{font-weight:500;font-size:12px}.wb .pk span{color:#595959}
+.wb .pk em{color:#2C7468;font-weight:600}
+.wb .pk small{border-radius:0;background:#1A1818;letter-spacing:.04em}
+.wb .btns span,.wb .sticky>span{border-radius:0;font:700 10.5px "DM Sans";letter-spacing:.2em;border:1px solid #1A1818}
+.wb .btns span:last-child,.wb .sticky>span:last-child{background:#1A1818;color:#fff}
+.wb .sf{background:var(--wb-blue);border:0;border-radius:0;color:#1A1818}
+.wb .sf .cq{color:#1A1818!important}.wb .sl svg{color:#2C7468}
+.wb .big b{color:#1A1818;font-weight:600}
+.wb .tag2{border-radius:0;background:var(--wb-blue);color:#1A1818;font-weight:500}
+.wb .st2 div{border-radius:0;border-color:#E3E3E3}
+.wb .tlh:before{background:linear-gradient(90deg,#C9DCE8,#2C7468)}.wb .tlh i{border-color:#9DBCC7}.wb .tlh div:last-child i{background:#2C7468;border-color:#2C7468}
+.wb .tiles div{border-radius:0;border:0;background:var(--wb-blue)}.wb .tiles svg{color:#1A1818}
+.wb .vid{border-radius:0;background:#1A1818}.wb .vid i{background:#fff;color:#1A1818}.wb .vid span{color:#BFC7CC}
+.wb .rvb div{border-radius:0;background:#F6F6F6}.wb .rvb small{color:#1A1818}.wb .rvb em{color:#2C7468;border-color:#2C7468}
+.wb .bdg div{border-radius:0;background:var(--wb-blue)}.wb .bdg b{color:#1A1818}.wb .bdg span{color:#4A5A62}
+.wb .lk a{color:#1A1818;text-decoration:underline}
+.wb .gp div{border-radius:0;border-color:#CFCFCF}.wb .gp div.sel{border:1.5px solid #1A1818;background:#fff}
+.wb .rbig>b{color:#1A1818;font-weight:600}
+.wb .ch span{border-radius:0;border-color:#CFCFCF}.wb .ch span.sel{border-color:#1A1818;background:#1A1818;color:#fff}
+.wb .rv2{border-radius:0}
+.wb .sticky{border-top:1px solid #E3E3E3}.wb .sticky p b{color:#2C7468}
+
+.wb .cq{margin-bottom:4px}
+.a1{margin:0 0 10px;font:600 12.5px/1.4 "DM Sans";color:#1A1818}
+.lbl{margin:12px 0 6px;font:600 9px "DM Sans";letter-spacing:.12em;text-transform:uppercase;color:#7A7A7A}
+.wb .rvb{margin-top:0}.wb .vid{margin-top:10px}
+.wb .sf{padding:10px 11px}
+
+.tq1{background:#F6F6F6;padding:10px 11px;font-size:12px;line-height:1.4}.tq1 small{display:block;font-size:9.5px;color:#1A1818;margin-bottom:3px}.tq1 a{display:block;margin-top:6px;font-size:10.5px;text-decoration:underline;color:#1A1818;cursor:pointer}
+
+.pt1{margin-top:clamp(18px,3.4vh,32px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(170deg,#17142A,#111116 70%);padding:clamp(18px,3vh,28px) clamp(18px,2vw,28px);max-width:720px}
+.pt1.sw{animation:ptin .45s var(--e)}@keyframes ptin{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pt-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#pt-n{font:500 12px "DM Mono",monospace;color:var(--p2);letter-spacing:.04em}
+.pt-dots{display:flex;gap:5px}.pt-dots button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--mute);font:500 11px "DM Mono";cursor:pointer;padding:0}
+.pt-dots button.act{background:var(--p);border-color:var(--p);color:#fff}
+.pt1 h3{margin-top:12px;font-size:clamp(19px,2.8vh,25px);line-height:1.25;font-weight:500;min-height:2.5em}
+.pt-row{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.pt-row p{font:500 11px "DM Mono",monospace;letter-spacing:.04em;margin-bottom:5px}
+.pt-row span{display:block;font-size:clamp(14px,1.95vh,16px);line-height:1.5;color:var(--soft)}
+.pt-row.now p{color:#F2C46B}.pt-row.now{background:rgba(242,196,107,.05);border-color:rgba(242,196,107,.22)}
+.pt-row.nw p{color:#7CE3A8}.pt-row.nw{background:rgba(124,227,168,.05);border-color:rgba(124,227,168,.22)}
+.pt-nav{display:flex;gap:10px;margin-top:16px}
+.pt-nav button{flex:1;height:42px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--text,#fff);font:500 14px "DM Sans";cursor:pointer}
+.pt-nav button:last-child{background:var(--p);border-color:var(--p)}
+.pt-nav button:disabled{opacity:.35;cursor:default}
+.wb .blk{transition:opacity .4s}.wb .blk.dim{opacity:.38}
+@media (min-width:1001px) and (max-height:820px){.pt1 h3{font-size:20px;margin-top:10px}.pt-row{margin-top:10px;padding:9px 12px}.pt-row span{font-size:13.5px}.pt-nav{margin-top:12px}.pt-nav button{height:36px}#s8 .lede{display:none}}
+
+.hint{margin:8px 0 0;font-size:11px;color:#595959}
+.cmpt{display:grid;gap:0;border:1px solid #E3E3E3}
+.cr2{display:grid;grid-template-columns:1.3fr 1fr .7fr;align-items:center;padding:7px 9px;border-top:1px solid #EFEFEF;font-size:11px}
+.cr2:first-child{border-top:0}.cr2.h{background:#F6F6F6;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.cr2 b{font-weight:600;color:#1A1818}.cr2 i{font-style:normal;color:#9A9A9A;text-align:center}.cr2.h b:last-child{text-align:center;color:#595959}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.pg div{background:#E6F0F8;padding:8px 6px;text-align:center}.pg div.sel{background:#1A1818;color:#fff}
+.pg span{display:block;font-size:9.5px;opacity:.75}.pg b{display:block;font-size:12.5px;margin-top:2px}
+
+.pt-why{margin-top:8px;font-size:clamp(13px,1.8vh,14.5px);color:var(--soft);line-height:1.45}
+.pt-lift{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-items:start;padding:10px 14px;border-radius:12px;background:rgba(139,107,247,.08);border:1px solid rgba(139,107,247,.28)}
+.pt-lift b{font-size:clamp(17px,2.4vh,21px);font-weight:600;color:var(--p2);white-space:nowrap}.pt-lift b.nm{font-size:14px;color:var(--mute)}
+.pt-lift span{font-size:12.5px;color:var(--mute);line-height:1.4}.pt-lift .ll{grid-column:1/-1;font:500 10.5px "DM Mono",monospace;color:var(--mute);letter-spacing:.02em}.pt-note{font-size:11.5px;color:var(--mute);line-height:1.4;margin-top:8px}
+@media (min-width:1001px) and (max-height:960px){.pt1 h3{min-height:0}.pt-lift{gap:1px;padding:8px 14px}.pt-lift b{font-size:18px;line-height:1.2}.pt-note{margin-top:6px}.pt-lift span{font-size:12px}}
+@media (min-width:1001px) and (max-height:820px){.pt-why{font-size:12.5px;margin-top:4px}.pt-lift{margin-top:8px;padding:7px 12px}.pt-lift span{font-size:11.5px}.pt-row span{font-size:12.5px}.pt-row{margin-top:8px;padding:8px 11px}.pt1 h3{min-height:0}}
+</style>
+<section class="screen" id="s8" data-t="The proposed page"><div class="wrap">
+  <div class="right">
+    <p class="tag rv">The proposed page: eight of the twelve, shown change by change</p>
+    <h2 class="rv" style="--d:1">Pure Korean Marine Collagen, <span class="pp">answering each question on the page</span></h2>
+        <div class="pt1 rv" style="--d:3" id="pt1">
+      <div class="pt-hd"><span id="pt-n">Change 1 of 8</span><div class="pt-dots" id="pt-dots"></div></div>
+      <h3 id="pt-q"></h3>
+      <p class="pt-why" id="pt-why"></p>
+      <div class="pt-row now"><p>On the live page today</p><span id="pt-now"></span></div>
+      <div class="pt-row nw"><p>On the new page</p><span id="pt-new"></span></div>
+      <div class="pt-lift"><p class="ll">Seen on another brand’s page</p><b id="pt-lv"></b><span id="pt-src"></span></div>
+      <p class="pt-note">Each figure comes from work on another site. The lifts do not add up, and Wellbeing’s own A/B tests in the pilot set the real number.</p>
+      <div class="pt-nav"><button id="pv" aria-label="Previous change">← Previous</button><button id="nx" aria-label="Next change">Next →</button></div>
+    </div>
+  </div>
+  <div class="ph-col rv" style="--d:2">
+    <div class="phone"><div class="scr wb">
+      <div class="sc" id="sc">
+        <div class="wbh"><img src="img/wbnlogo.png" alt="Wellbeing Nutrition"><div><svg viewBox="0 0 24 24" fill="none" stroke="#1A1818" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#1A1818" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#1A1818" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2l2 11h11l2-8H6.5"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#1A1818" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div></div>
+        <div class="qn"><button data-go="2">Safe?</button><button data-go="3">Will it work?</button><button data-go="4">When?</button><button data-go="5">Taste?</button><button data-go="6">Switching?</button></div>
+        <div class="blk" data-b="0">
+          <p class="bcr">Home › Collagen Peptides › Marine Collagen</p>
+          <img class="jar" src="img/jar.jpg" alt="Pure Korean Marine Collagen jar, unflavoured, 200 g">
+          <div class="gdots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="pt">Pure Korean Marine Collagen Peptides | Unflavored</p>
+          <p class="wsub">Collagen Peptides with 8g per serving for Skin, Hair, Nails</p>
+          <p class="rt"><span class="stars">★★★★★</span> 4.74/5 <span style="font-weight:400;color:#777">(571)</span> <a data-go="9">Read reviews</a></p>
+          <div class="spec"><div><b>8 g</b><span>Collagen<br>a scoop</span></div><div><b>25</b><span>Scoops<br>a jar</span></div><div><b>I &amp; III</b><span>Collagen<br>types</span></div><div><b>0 g</b><span>Added<br>sugar</span></div></div>
+          <p class="orig">Hydrolysed peptides from wild-caught deep-sea fish, Korea · Unflavoured</p>
+        </div>
+        <div class="blk" data-b="1"><button class="dot" data-go="1">1</button>
+          <p class="cq">Which pack should I start with?</p><p class="a1">For visible results, the Pack of 4: it covers the full 12 weeks.</p>
+          <div class="pk">
+            <div><b>Pack of 1</b><span>25 days · Rs 1,745</span><em>Rs 69.80 a day</em></div>
+            <div><b>Pack of 2</b><span>50 days · Rs 3,418</span><em>Rs 68.36 a day</em></div>
+            <div><b>Pack of 3</b><span>75 days · Rs 5,019</span><em>Rs 66.92 a day</em></div>
+            <div class="sel"><small>12-week course</small><b>Pack of 4</b><span>100 days · Rs 6,476</span><em>Rs 64.76 a day</em></div>
+          </div>
+          <p class="hint">Just trying it? The Pack of 1 lasts 25 days.</p>
+          <div class="btns"><span>ADD TO CART</span><span>BUY IT NOW</span></div></div>
+        <div class="blk" data-b="2"><button class="dot" data-go="2">2</button>
+          <p class="cq">Is it safe to take every day?</p><p class="a1">It is made for one scoop a day. Check these four points first.</p>
+          <div class="sf"><div class="sl"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><circle cx="8" cy="11" r=".6" fill="currentColor"/></svg><span>Contains fish. Allergic? Ask your doctor first</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21c0-4 2.7-7 6-7s6 3 6 7"/></svg><span>Not for pregnancy or breastfeeding</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></svg><span>On medical treatment? Not advised</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9z"/><path d="M9 12c1.5 1.5 4.5 1.5 6 0"/></svg><span>Side effects are rare: mild stomach discomfort</span></div></div></div></div>
+        <div class="blk" data-b="3"><button class="dot" data-go="3">3</button>
+          <p class="cq">Will it actually work for me?</p><p class="a1">The peptides are under 1,000 daltons, so the body absorbs them easily.</p>
+          <p class="lbl">The research behind it</p><div class="st2"><div><b>J Med Food, 2022</b><span class="tag2">Ingredient study</span></div><div><b>J Cosmet Dermatol, 2021</b><span class="tag2">Ingredient study</span></div></div><p class="lbl">Reviews from people with your concern</p><div class="ch"><span class="sel">Skin</span><span>Hair</span><span>Nails</span><span>Joints</span></div><div class="rv2"><span class="w">Skin · taken 12 weeks</span><i class="sk"></i><i class="sk s"></i></div></div>
+        <div class="blk" data-b="4"><button class="dot" data-go="4">4</button>
+          <p class="cq">How long before I see results?</p><p class="a1">First changes in 4 to 8 weeks. The full course is 12 weeks.</p>
+          <div class="tlh"><div><i></i><b>Wk 1–3</b><span>Daily habit</span></div><div><i></i><b>Wk 4–8</b><span>First visible<br>changes</span></div><div><i></i><b>Wk 12</b><span>Full course</span></div></div></div>
+        <div class="blk" data-b="5"><button class="dot" data-go="5">5</button>
+          <p class="cq">Will it taste fishy?</p><p class="a1">It has no added flavour and is made to blend in without a fish taste.</p>
+          <p class="lbl">What buyers say about the taste</p><div class="tq1"><small>★★★★★</small>“No fishy taste.”<a data-go="3">See all reviews that mention taste</a></div><p class="lbl">Mix it into</p><div class="tiles"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v3M12 3v3"/></svg><b>Coffee, tea</b><span>Heat-stable</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><b>Water</b><span>250 ml</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z"/><path d="M7 9h10"/></svg><b>Smoothie</b><span>or juice</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg><b>Oats</b><span>overnight</span></div></div><div class="vid"><i>▶</i><div><b>Watch it mix: 15 seconds</b><span>One scoop into hot coffee, start to finish</span></div></div></div>
+        <div class="blk" data-b="6"><button class="dot" data-go="6">6</button>
+          <p class="cq">Already taking collagen?</p><p class="a1">Check your current jar against these five points.</p>
+          <div class="cmpt"><div class="cr2 h"><span></span><b>Wellbeing</b><b>Your jar</b></div><div class="cr2"><span>Collagen per scoop</span><b>8 g</b><i>?</i></div><div class="cr2"><span>Collagen types</span><b>I &amp; III</b><i>?</i></div><div class="cr2"><span>Peptide size</span><b>&lt;1,000 Da</b><i>?</i></div><div class="cr2"><span>Added sugar</span><b>0 g</b><i>?</i></div><div class="cr2"><span>Batch lab report</span><b>Opens here</b><i>?</i></div></div></div>
+        <div class="blk" data-b="7"><button class="dot" data-go="7">7</button>
+          <p class="cq">Is it more expensive per gram?</p><p class="a1">From Rs 8.10 per gram of collagen.</p>
+          <div class="pg"><div><span>Pack of 1</span><b>Rs 8.73</b></div><div><span>Pack of 2</span><b>Rs 8.55</b></div><div><span>Pack of 3</span><b>Rs 8.37</b></div><div class="sel"><span>Pack of 4</span><b>Rs 8.10</b></div></div><p class="hint">To compare: your jar’s price, divided by its grams of collagen.</p></div>
+        <div class="blk" data-b="8"><button class="dot" data-go="8">8</button>
+          <p class="cq">Have others switched to Wellbeing?</p><p class="a1">Reviews from people who moved from another collagen.</p>
+          <div class="ch"><span class="sel">Switched brands</span><span>Taken 8+ wks</span><span>Skin</span></div><div class="rv2"><span class="w">Switched from another brand</span> <span style="color:#999;font-size:10px">· review date</span><i class="sk"></i><i class="sk s"></i></div><div class="rv2"><span class="w">Switched from another brand</span> <span style="color:#999;font-size:10px">· review date</span><i class="sk"></i><i class="sk s"></i></div></div>
+        <div style="height:30px"></div>
+      </div>
+      <div class="sticky"><p><span id="spk">Pack of 4 · 100 days</span><b id="spd">Rs 64.76 a day</b></p><span>ADD TO CART</span><span>BUY IT NOW</span></div>
+    </div></div>
+  </div>
+</div></section>
+
+<!-- 9 NEXT -->
+<style>
+.nx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(26px,5vh,52px)}
+.nx div{padding:clamp(18px,3.2vh,28px) 22px;display:flex;flex-direction:column;gap:12px}
+.nx b{width:34px;height:34px;border-radius:50%;background:var(--p);display:grid;place-items:center;font:500 14px "DM Mono",monospace}
+.nx h3{font-size:clamp(18px,2.7vh,22px)}
+.nx p{color:var(--mute);font-size:14.5px;line-height:1.45}
+.wfg{margin-top:clamp(18px,3.4vh,32px);max-width:720px}.wfg b{font-size:clamp(20px,3vh,26px)}
+.cm{margin-top:clamp(18px,3.4vh,32px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-top:16px;border-top:1px solid var(--line)}.cm p{font:12px "DM Mono",monospace;color:var(--mute)}.cm b{font-weight:500;font-size:clamp(16px,2.3vh,19px)}.cm span{font-size:14px;color:var(--mute)}
+.fine{margin-top:clamp(20px,3.6vh,34px);font-size:14px;color:var(--mute);max-width:70ch}
+@media (max-width:900px){.nx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="screen" id="s10" data-t="Way forward"><div class="glow" style="left:10%;top:30%"></div><div class="wrap">
+  <p class="tag rv">Way forward</p>
+  <h2 class="rv" style="--d:1">A pilot of at least one quarter, <span class="pp">to lift conversion on wellbeingnutrition.com</span></h2>
+  <div class="card gl hi wfg rv" style="--d:2"><p>Goal</p><b>At least 15% higher conversion, from the same traffic</b></div>
+  <div class="nx">
+    <div class="card rv" style="--d:3"><b>1</b><h3>Choose the focus</h3><p>Agree with the Wellbeing team which category or range to start with.</p></div>
+    <div class="card rv" style="--d:4"><b>2</b><h3>Re-audit with numbers</h3><p>Audit that range again on GA4, Clarity and Shopify data, not only the live page.</p></div>
+    <div class="card rv" style="--d:5"><b>3</b><h3>Agree the funnel stage</h3><p>Share the findings and finalise with Wellbeing which stage of the funnel to work on.</p></div>
+    <div class="card rv" style="--d:6"><b>4</b><h3>Fixes and A/B tests</h3><p>Ship the agreed set of fixes, and A/B test the changes that need proof.</p></div>
+  </div>
+  <p class="fine rv" style="--d:7">Pricing is shared separately.</p>
+</div></section>
+
+<script>
+{
+const S=[...document.querySelectorAll('.screen')];
+const rail=document.getElementById('rail'),count=document.getElementById('count'),sbar=document.getElementById('sbar');
+rail.innerHTML=S.map((s,i)=>`<a href="#${s.id}" aria-label="Slide ${i+1}: ${s.dataset.t}"></a>`).join('');
+const dots=[...rail.children];let cur=0;
+const pad=n=>String(n).padStart(2,'0');
+const setCur=i=>{cur=i;dots.forEach((d,j)=>d.classList.toggle('on',j===i));count.textContent=pad(i+1)+' / '+pad(S.length);sbar.style.width=(S.length>1?i/(S.length-1)*100:100)+'%'};
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.45){e.target.classList.add('on');setCur(S.indexOf(e.target))}}},{threshold:[.45,.6]});
+S.forEach(s=>io.observe(s));
+const lazy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('on')},{threshold:.12});
+S.forEach(s=>lazy.observe(s));
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:'smooth',block:'start'})};
+addEventListener('keydown',e=>{
+ if(e.target.closest&&e.target.closest('button,input'))return;
+ if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(S.length-1)}});
+setCur(0);S[0].classList.add('on');
+
+const T=[['Study linked for this product','f'],['Batch lab report opens','p'],['Price per day shown','f'],['Safety line near Add to cart','f'],['Goal filter on collection','p'],['Review dates shown','f'],['Results timeline matches how-to','f'],['Named expert','f']];
+const tk=document.getElementById('tick');tk.innerHTML=[...T,...T].map(t=>`<li><span>${t[0]}</span><b class="${t[1]}">${t[1]=='f'?'Fail':'Pass'}</b></li>`).join('');
+const R=[['Clarity',100],['Trust',99.6],['Friction',27.3],['Offer',20.9],['Discovery',17.7],['Message',5.7],['Urgency',2.8],['Desire',2.3]];
+document.getElementById('rcl').innerHTML=R.map((r,k)=>`<div><span>${r[0]}</span><i><u style="--w:${r[1]}%;--k:${k}"></u></i></div>`).join('');
+const P=[
+ ['Which pack should I start with?','Pack of 1 to Pack of 4 are listed with no recommendation, no serving count and no cost per serving.','The Pack of 4 is marked as the 12-week course, with a price per day on every pack and a line for anyone just trying it.','First-time buyers pick the smallest pack and stop before the 12 weeks that results need.','Part of a +17.7% lift','Troopod for Gataca, NMN supplement page: the pack selector with price per pack was one of several changes that together lifted conversion 17.7%.'],
+ ['Is it safe to take every day, and are there side effects?','The pregnancy and medical-treatment cautions appear only on a label photo in the gallery. Side effects get one line in the FAQ.','Four plain points directly below the buy buttons: fish, pregnancy and breastfeeding, medical treatment, and side effects.','Safety and side effects are a first-time buyer’s biggest fear. Answering it at the button removes the last doubt.','+30% conversion, desktop','Blend A/B test, health brand: a reassurance line under Add to cart.'],
+ ['Will it actually work for me?','The page says its claims are ingredient-based, and a shopper cannot find reviews from people with the same concern.','One line on absorption, each paper tagged as an ingredient study, and reviews filtered by skin, hair, nails or joints.','A buyer believes results from people with the same concern more than a general claim.','+19.1% conversion','Blend A/B test for Singular Sound: a review on the concern shoppers raise most, placed high on the product page. Significance not reported.'],
+ ['How long before I see results?','Three different timings appear on the page: 4 to 8 weeks, 8 to 12 weeks, and 12 weeks.','One timeline: first changes in 4 to 8 weeks, the full course at 12 weeks.','Three different timings leave a buyer unsure what to expect, and an unsure buyer waits.','+23% conversion','Conversion Rate Experts A/B test, OptiBac probiotics: saying how long a pack lasts.'],
+ ['Does it smell or taste like fish?','The description calls it “truly flavourless”. Reviewers still ask whether the unflavoured version smells.','A direct answer, a buyer quote on taste, the drinks it mixes into, and a 15-second clip of it dissolving in coffee.','Fishy taste is the first worry about marine collagen. Seeing it dissolve answers it faster than words.','+10.4% conversion','Troopod for Bombay Shaving Company: three to four use-case videos on the product page.'],
+ ['Why is Wellbeing better than the collagen I take now?','The page compares marine collagen with bovine and plant collagen only, and its absorption figures disagree: 1.5x, 4x and 5x.','A five-point check a switcher runs against their own jar: collagen per scoop, types, peptide size, added sugar and a batch lab report.','A switcher already believes in collagen. They need a reason to change jars, checked against their own.','+10.67% conversion','VWO A/B test, Paperstone: comparison with competitor prices on product pages.'],
+ ['Is it more expensive per gram?','No cost per serving, per day or per gram of collagen appears anywhere on the page.','The price per gram of collagen for every pack, from Rs 8.10, and how to work it out for any other jar.','A switcher compares on price per gram. Without it, Wellbeing can look dearer than a cheaper jar.','+17.76% revenue per visitor','Blend A/B test, sports nutrition brand: price per dose shown next to the pack price.'],
+ ['Have other people switched to Wellbeing?','No reviews from people who moved to Wellbeing from another collagen brand.','A review filter for buyers who switched brands, showing how long they have taken it.','A switcher trusts people who made the same switch more than the brand’s own words.','+9.8% conversion','Blue Stout, nutrition supplement brand: real customer reviews on how buyers use the product. Not stated as an A/B test.']
+];
+const sc=document.getElementById('sc'),ptd=document.getElementById('pt-dots');
+ptd.innerHTML=P.map((p,i)=>`<button data-go="${i+1}" aria-label="Change ${i+1}">${i+1}</button>`).join('');
+
+sc.querySelectorAll('.pk div').forEach(d=>d.addEventListener('click',()=>{sc.querySelectorAll('.pk div').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');
+ document.getElementById('spk').textContent=d.querySelector('b').textContent+' · '+d.querySelector('span').textContent.split(' · ')[0];
+ document.getElementById('spd').textContent=d.querySelector('em').textContent}));
+let pin=1;
+const show=(n,scroll=true)=>{pin=n;const p=P[n-1];
+ document.getElementById('pt-n').textContent=`Change ${n} of 8`;
+ document.getElementById('pt-q').textContent=`“${p[0]}”`;
+ document.getElementById('pt-now').textContent=p[1];document.getElementById('pt-new').textContent=p[2];document.getElementById('pt-why').textContent='Why it matters: '+p[3];document.getElementById('pt-lv').textContent=p[4];document.getElementById('pt-src').textContent=p[5];document.getElementById('pt-lv').classList.toggle('nm',p[4].startsWith('Not'));
+ ptd.querySelectorAll('button').forEach(x=>x.classList.toggle('act',+x.dataset.go===n));
+ document.getElementById('pv').disabled=n===1;document.getElementById('nx').disabled=n===8;
+ const pc=document.getElementById('pt1');pc.classList.remove('sw');void pc.offsetWidth;pc.classList.add('sw');
+ const b=sc.querySelector(`[data-b="${n}"]`);if(!b||!scroll)return;
+ sc.scrollTo({top:Math.max(0,b.offsetTop-40),behavior:'smooth'});
+ sc.querySelectorAll('.blk').forEach(x=>x.classList.toggle('dim',x!==b&&x.dataset.b!=='0'));
+ b.classList.remove('on2');void b.offsetWidth;b.classList.add('on2')};
+document.getElementById('s8').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)show(+t.dataset.go)});
+document.getElementById('nx').addEventListener('click',()=>show(Math.min(8,pin+1)));
+document.getElementById('pv').addEventListener('click',()=>show(Math.max(1,pin-1)));
+show(1,false);
+}
+</script>
+</body>
+</html>

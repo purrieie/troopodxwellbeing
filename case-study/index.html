@@ -227,7 +227,7 @@ footer .c{display:flex;justify-content:space-between;align-items:center;gap:16px
 
  <div class="ch" style="margin-top:14px">
   <h3>Visits and conversion, day by day</h3>
-  <p class="s">The same 90 days on one calendar. Top: visits a day. Bottom: conversion rate. Solid lines are 7-day averages, dashed lines are each 45-day average.</p>
+  <p class="s">45 days before (12 Aug to 25 Sep) and 45 days after (26 Sep to 9 Nov) the new site went live. Top: visits a day. Bottom: conversion rate. Solid lines are 7-day averages, dashed lines are each 45-day average.</p>
   <div class="fig" id="f-cal" style="height:430px" role="img" aria-label="Two line charts on the same dates, 12 August to 9 November 2026, split at the 26 September launch. Visits a day averaged 71,300 before and 63,500 after, down 11%. Conversion rate averaged 1.46% before and 1.61% after, up 10%."><svg></svg></div>
   <div class="leg"><span><i style="color:var(--dim)"></i>Before launch</span><span><i style="color:var(--accent)"></i>After launch</span><span><i class="d" style="color:var(--muted)"></i>45-day average</span></div>
  </div>
@@ -288,7 +288,8 @@ chart("f-cal",(w,h)=>{const ink=css("--ink"),dim=css("--dim"),acc=css("--accent"
  });
  o+=`<line x1="${XL}" x2="${XL}" y1="${8}" y2="${h-Bm}" stroke="${acc}" stroke-width="1.5"/>`;
  o+=t(XL,h-8,"New site live, 26 Sep",acc,"middle",12,600);
- [["15 Aug",3],["1 Sep",20],["15 Oct",64],["1 Nov",81]].forEach(([s,i])=>{if(!(sm&&(i==20||i==64)))o+=t(X(i),h-8,s,dim,"middle",11)});
+ o+=t(X(0),h-8,"12 Aug",mut,"start",11.5,600)+t(X(N-1),h-8,"9 Nov",mut,"end",11.5,600);
+ if(!sm)o+=t(X(22),h-8,"\u2190 45 days before",dim,"middle",11.5)+t(X(67),h-8,"45 days after \u2192",dim,"middle",11.5);
  o+=`<line x1="${L}" x2="${w-R}" y1="${h-Bm-6}" y2="${h-Bm-6}" stroke="${line}"/>`;
  return o});
 chart("f-tr",(w,h)=>{const dim=css("--dim"),acc=css("--accent"),ai=css("--accent-ink"),line=css("--line"),mut=css("--muted"),sm=w<460;

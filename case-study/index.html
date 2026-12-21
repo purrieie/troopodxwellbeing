@@ -226,10 +226,10 @@ footer .c{display:flex;justify-content:space-between;align-items:center;gap:16px
  </div>
 
  <div class="ch" style="margin-top:14px">
-  <h3>Visits vs conversion, day by day</h3>
-  <p class="s">Each dot is one day. The lines show the typical conversion rate for a given number of visits. After launch, the typical rate is about 11% higher for the same number of visits.</p>
-  <div class="fig" id="f-sc" style="height:340px" role="img" aria-label="Scatter of daily visits against daily conversion rate for the 45 days before and after launch. The after-launch trend line sits about 11% above the before-launch line across the whole range of daily visits, from about 40,000 to 98,000."><svg></svg></div>
-  <div class="leg"><span><i class="o" style="background:var(--dim);color:var(--dim)"></i>Day before launch</span><span><i class="o" style="background:var(--accent);color:var(--accent)"></i>Day after launch</span><span><i style="color:var(--dim)"></i>Before, typical rate</span><span><i style="color:var(--accent)"></i>After, typical rate</span></div>
+  <h3>Same traffic, before and after</h3>
+  <p class="s">Each row is a group of days with a similar number of visits. The grey dot is conversion before launch, the purple dot is after.</p>
+  <div class="fig" id="f-db" style="height:330px" role="img" aria-label="Conversion rate before and after launch for days with similar traffic. Under 55k visits: 1.33% to 1.57%, up 18%. 55-60k: 1.41% to 1.65%, up 17%. 60-65k: 1.74% to 1.80%, up 4%. 65-70k: 1.17% to 1.75%, up 49%. 70-80k: 1.33% to 1.52%, up 14%. 80k and above, mostly sale days before launch: 1.55% to 1.27%, down 18%."><svg></svg></div>
+  <div class="leg"><span><i class="o" style="background:var(--dim);color:var(--dim)"></i>Before launch</span><span><i class="o" style="background:var(--accent);color:var(--accent)"></i>After launch</span></div>
  </div>
 </section>
 
@@ -265,25 +265,20 @@ chart("f-er",(w,h)=>{const ink=css("--ink"),dim=css("--dim"),acc=css("--accent")
  o+=`<path d="M${xa-4} ${ya} H${xa} V${yb} H${xa-4}" fill="none" stroke="${up}" stroke-width="1.5"/>`;
  o+=`<text x="${xa+5}" y="${(ya+yb)/2+5}" fill="${up}" font-family="DM Sans,sans-serif" font-weight="700" font-size="${sm?13:15}">+27%</text>`;
  return o});
-/* daily [visits in thousands, conversion %], 45 days before/after 26 Sep (7-8 Sep left out).
-   lines: CR = 2.3773 - 0.0823*ln(visits) (+0.1554 after), least squares on all 88 days */
-const SB=[[62.8,1.829],[81.9,1.425],[51.0,1.107],[42.5,1.43],[45.1,1.406],[58.1,1.308],[66.8,1.054],[94.0,2.261],[82.2,2.216],[83.3,1.915],[90.6,0.805],[85.5,0.839],[66.3,1.318],[83.9,0.971],[80.4,1.174],[77.5,0.99],[65.0,1.009],[90.0,0.942],[70.5,1.252],[71.8,1.653],[63.8,1.898],[60.1,2.004],[61.7,1.74],[54.1,1.406],[65.6,1.179],[64.8,1.446],[70.3,1.235],[71.7,1.17],[86.6,1.068],[75.2,1.145],[58.6,1.518],[81.8,1.394],[62.2,1.907],[63.7,1.361],[75.8,1.246],[72.1,1.311],[73.7,1.326],[64.2,1.749],[81.6,2.626],[88.0,2.496],[79.1,2.116],[75.5,1.204],[65.3,1.307]],SA=[[79.6,1.265],[64.5,1.61],[59.5,1.801],[58.9,1.948],[58.2,1.982],[62.5,1.872],[69.3,1.547],[62.8,1.405],[67.4,1.36],[59.4,1.615],[74.1,1.623],[68.9,1.656],[71.4,1.974],[57.7,1.767],[72.2,1.203],[97.6,0.93],[86.5,1.407],[80.0,1.532],[67.5,1.673],[55.2,1.318],[56.9,1.313],[51.1,1.636],[46.3,1.79],[48.7,1.689],[51.5,1.614],[67.9,2.338],[69.7,2.178],[64.7,2.016],[56.6,1.34],[52.1,1.517],[58.9,1.624],[57.3,1.589],[65.2,1.432],[69.3,1.803],[72.8,1.529],[71.8,1.597],[58.1,2.053],[61.6,2.099],[71.1,1.825],[79.7,1.238],[58.7,1.439],[54.1,1.382],[48.1,1.435],[39.0,1.572],[54.1,1.556]];
-chart("f-sc",(w,h)=>{const dim=css("--dim"),acc=css("--accent"),ai=css("--accent-ink"),line=css("--line"),mut=css("--muted"),tint=css("--tint2"),sm=w<460;
- const L=sm?34:42,R=sm?50:70,T=14,Bm=40,x0=35,x1=100,y0=0.6,y1=2.8,X=v=>L+(v-x0)/(x1-x0)*(w-L-R),Y=v=>T+(y1-v)/(y1-y0)*(h-T-Bm);let o="";
- const t=(x,y,s,c,a,f,wt)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" fill="${c}" font-family="DM Sans,sans-serif" font-size="${f||12}" font-weight="${wt||400}">${s}</text>`;
- [1,1.5,2,2.5].forEach(v=>{o+=`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/>`+t(L-6,Y(v)+4,v+"%",dim,"end",11)});
- [40,50,60,70,80,90,100].forEach(v=>{o+=t(X(v),h-Bm+18,v+"k",dim,"middle",11)});
- o+=t((L+w-R)/2,h-4,"Visits that day",mut,"middle",12,600);
- const f=(v,c)=>2.3773-0.0823*Math.log(v*1000)+c,xa=39,xb=98,u=0.1554;
- o+=`<path d="M${X(xa)} ${Y(f(xa,u))} L${X(xb)} ${Y(f(xb,u))} L${X(xb)} ${Y(f(xb,0))} L${X(xa)} ${Y(f(xa,0))} Z" fill="${tint}" opacity=".9"/>`;
- const r=sm?3:4;SB.forEach(([v,c])=>{o+=`<circle cx="${X(v)}" cy="${Y(c)}" r="${r}" fill="${dim}" opacity=".55"/>`});SA.forEach(([v,c])=>{o+=`<circle cx="${X(v)}" cy="${Y(c)}" r="${r}" fill="${acc}" opacity=".7"/>`});
- o+=`<line x1="${X(xa)}" y1="${Y(f(xa,0))}" x2="${X(xb)}" y2="${Y(f(xb,0))}" stroke="${dim}" stroke-width="2.5"/>`;
- o+=`<line x1="${X(xa)}" y1="${Y(f(xa,u))}" x2="${X(xb)}" y2="${Y(f(xb,u))}" stroke="${acc}" stroke-width="2.5"/>`;
- const xr=X(xb)+8,ya=Y(f(xb,u)),yb=Y(f(xb,0));
- o+=`<path d="M${xr} ${ya} H${xr+4} V${yb} H${xr}" fill="none" stroke="${ai}" stroke-width="1.5"/>`+t(xr+8,(ya+yb)/2+5,"+11%",ai,"start",sm?12:14,700);
- return o});
 /* conversion % by daily visits, 45 days before vs after 26 Sep (7-8 Sep left out) */
 const TB=[["Under 55k",1.332,1.573],["55\u201360k",1.413,1.652],["60\u201365k",1.739,1.800],["65\u201370k",1.174,1.751],["70\u201380k",1.335,1.524],["80k+",1.547,1.269]];
+chart("f-db",(w,h)=>{const dim=css("--dim"),acc=css("--accent"),ai=css("--accent-ink"),line=css("--line"),mut=css("--muted"),ink=css("--ink"),up=css("--up"),dn=css("--down"),sm=w<520;
+ const LW=sm?92:150,RW=sm?48:64,x0=1.0,x1=2.0,X=v=>LW+(v-x0)/(x1-x0)*(w-LW-RW-14),T=26,n=TB.length,rh=(h-T-6)/n;let o="";
+ const t=(x,y,s,c,a,f,wt)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" fill="${c}" font-family="DM Sans,sans-serif" font-size="${f||12}" font-weight="${wt||400}">${s}</text>`;
+ [1,1.25,1.5,1.75,2].forEach(v=>{o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T-4}" y2="${h-6}" stroke="${line}"/>`+t(X(v),T-10,v.toFixed(v%0.5?2:1)+"%",dim,"middle",11)});
+ const lab=["Under 55k","55k\u201360k","60k\u201365k","65k\u201370k","70k\u201380k","80k and above"];
+ TB.forEach(([_,b,a],k)=>{const y=T+rh*(k+.5),xb=X(b),xa=X(a),c=a>=b?acc:dn,ch=Math.round((a/b-1)*100);
+  o+=t(0,y+4,lab[k],ink,"start",sm?12:13.5,600);if(!sm)o+=t(0,y+19,k==5?"mostly sale days before":"visits a day",mut,"start",11);
+  o+=`<line x1="${xb}" x2="${xa}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".45"/>`;
+  o+=`<circle cx="${xb}" cy="${y}" r="7" fill="${dim}"/><circle cx="${xa}" cy="${y}" r="7" fill="${acc}"/>`;
+  if(!sm){const lo=Math.min(xb,xa),hi=Math.max(xb,xa),bl=b<a;o+=t(bl?lo-12:hi+12,y+4,b.toFixed(2)+"%",mut,bl?"end":"start",11.5)+t(bl?hi+12:lo-12,y+4,a.toFixed(2)+"%",ai,bl?"start":"end",11.5,700)}
+  o+=t(w,y+5,(ch>0?"+":"\u2212")+Math.abs(ch)+"%",ch>0?up:dn,"end",sm?14:16,700)});
+ return o});
 chart("f-tr",(w,h)=>{const dim=css("--dim"),acc=css("--accent"),ai=css("--accent-ink"),line=css("--line"),mut=css("--muted"),sm=w<460;
  const L=sm?30:38,R=6,T=22,Bm=30,hi=2,Y=v=>T+(hi-v)/hi*(h-T-Bm),G=(w-L-R)/TB.length,bw=Math.min(26,G*.32);let o="";
  const t=(x,y,s,c,a,f,wt)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" fill="${c}" font-family="DM Sans,sans-serif" font-size="${f||12}" font-weight="${wt||400}">${s}</text>`;

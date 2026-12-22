@@ -109,10 +109,7 @@ h1{font-size:clamp(32px,4.6vw,54px);font-weight:700;max-width:25ch;margin-inline
 .bn .bx{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.bn .bx strong{color:var(--ink)}
 .big .fig{height:290px}
 @media (max-width:900px){.ch.big{grid-template-columns:1fr;gap:24px;padding:22px}.big .fig{height:260px}.bn p{max-width:none}}
-.yy{margin-top:14px;padding:32px}.yg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.yp{border-radius:16px;background:var(--tint);padding:20px}
-.yh b{display:block;font-size:15px;font-weight:600;color:var(--muted)}.yh .yv{display:block;font-size:clamp(34px,4vw,48px);font-weight:700;line-height:1.05;letter-spacing:-.025em;color:var(--dim);margin:6px 0}.now .yh .yv{color:var(--up)}.yh .yk{display:block;font-size:14px;color:var(--muted)}.yh .yt{display:block;font-size:14px;color:var(--muted);margin-top:4px}.yh strong{color:var(--ink)}
-.yy .fig{height:270px;margin-top:14px}
-@media (max-width:760px){.yg{grid-template-columns:1fr}.yy{padding:22px 16px}.yy .fig{height:240px}}
+.ch.sw{margin-top:14px}.sw .fig{height:270px}.sw .tl{font-size:13px;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
 .cvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;max-width:460px}
 .cvs>div{border-radius:16px;background:var(--tint);padding:16px 18px}.cvs .cv{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--dim)}
@@ -219,14 +216,12 @@ footer .c{display:flex;justify-content:space-between;align-items:center;gap:16px
    <div class="leg"><span><i class="o" style="background:var(--dim);color:var(--dim)"></i>Before launch</span><span><i class="o" style="background:var(--accent);color:var(--accent)"></i>After launch</span></div>
   </div>
  </div>
- <div class="ch yy">
-  <h3 class="sub">Last year conversion fell 14% in October. This year it rose 6%.</h3>
-  <p class="s">Traffic eased a little in both years. Each bar is a full month's conversion rate, with visits a day below it.</p>
-  <div class="yg">
-   <div class="yp"><div class="yh"><b>2025</b><span class="yv num">&minus;14%</span><span class="yk">October conversion vs Aug&ndash;Sep average</span><span class="yt">Visits a day <strong class="num">&minus;7%</strong></span></div>
-    <div class="fig" id="f-y5" role="img" aria-label="2025 conversion: August 0.79%, September 0.70%, October 0.64%. Visits a day: 97,100, 108,000 and 94,900."><svg></svg></div></div>
-   <div class="yp now"><div class="yh"><b>2026</b><span class="yv num">+6%</span><span class="yk">October conversion vs Aug&ndash;Sep average</span><span class="yt">Visits a day <strong class="num">&minus;2%</strong></span></div>
-    <div class="fig" id="f-y6" role="img" aria-label="2026 conversion: August 1.41%, September 1.60%, October 1.59%. Visits a day: 64,600, 69,000 and 65,100. The new site went live on 26 September."><svg></svg></div></div>
+ <div class="ch big sw">
+  <div class="bn"><span class="bv num">20 pts</span><b>Better than the same period last year</b><p>Last year conversion fell 14%. This year, with the new site live, it rose 6%.</p></div>
+  <div class="bd">
+   <h3>Change in conversion, same period each year</h3>
+   <div class="fig" id="f-sw" role="img" aria-label="Change in conversion over the same period: down 14% in 2025, up 6% in 2026 with the new site, a 20-point difference."><svg></svg></div>
+   <p class="tl">October compared with the August&ndash;September average, in each year. New site live 26 September 2026. Visits a day changed by &minus;7% in 2025 and &minus;2% in 2026.</p>
   </div>
  </div>
 </section>
@@ -264,18 +259,20 @@ chart("f-er",(w,h)=>{const ink=css("--ink"),dim=css("--dim"),acc=css("--accent")
  return o});
 /* conversion % by daily visits, 41 days before vs after 26 Sep (7-8 Sep left out) */
 const TB=[["Under 55k",1.406,1.645],["55\u201360k",1.413,1.652],["60\u201365k",1.726,1.800],["65\u201370k",1.174,1.751],["70\u201380k",1.335,1.524],["80k+",1.557,1.269]];
-/* full calendar months, GA4 monthly report, all days: [month, conversion %, visits a day k] */
-const YR=(id,rows,now)=>chart(id,(w,h)=>{const ink=css("--ink"),dim=css("--dim"),acc=css("--accent"),ai=css("--accent-ink"),line=css("--line"),mut=css("--muted");
- const T=30,B=44,G=w/3,bw=Math.min(76,G*.56),Y=v=>T+(1.7-v)/1.7*(h-T-B),y0=h-B;let o="";
- const t=(x,y,s,c,f,wt)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-family="DM Sans,sans-serif" font-size="${f}" font-weight="${wt}">${s}</text>`;
- rows.forEach(([m,c,v],i)=>{const cx=G*(i+.5),x=cx-bw/2,y=Y(c),a=now&&i==2;
-  o+=`<path d="M${x} ${y0} V${y+6} Q${x} ${y} ${x+6} ${y} H${x+bw-6} Q${x+bw} ${y} ${x+bw} ${y+6} V${y0} Z" fill="${a?acc:dim}" opacity="${a?1:.6}"/>`;
-  o+=t(cx,y-8,c.toFixed(2)+"%",a?ai:ink,14,700)+t(cx,h-24,m,ink,13,600)+t(cx,h-7,v+"k visits",mut,12,400)});
- o+=`<line x1="0" x2="${w}" y1="${y0}" y2="${y0}" stroke="${line}"/>`;
- if(now)o+=`<line x1="${G*2}" x2="${G*2}" y1="${T-10}" y2="${y0}" stroke="${acc}" stroke-width="1.5"/>`+t(G*2,12,"New site live, 26 Sep",acc,12,600);
+/* conversion change, Aug-Sep average to October, GA4 monthly report, all days: 2025 -14.3%, 2026 +5.7% */
+chart("f-sw",(w,h)=>{const ink=css("--ink"),dim=css("--dim"),up=css("--up"),mut=css("--muted"),ai=css("--accent-ink"),sm=w<420;
+ const T=48,B=40,u=(h-T-B)/20,Z=T+6*u,R=sm?62:120,G=(w-R)/2,bw=Math.min(130,G*.62),x1=G*.5,x2=G*1.5;let o="";
+ const t=(x,y,s,c,f,wt,a)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" fill="${c}" font-family="DM Sans,sans-serif" font-size="${f}" font-weight="${wt}">${s}</text>`;
+ const L=x1-bw/2,M=x2-bw/2,yd=Z+14.3*u,yu=Z-5.7*u;
+ o+=`<path d="M${L} ${Z} H${L+bw} V${yd-8} Q${L+bw} ${yd} ${L+bw-8} ${yd} H${L+8} Q${L} ${yd} ${L} ${yd-8} Z" fill="${dim}" opacity=".6"/>`;
+ o+=`<path d="M${M} ${Z} V${yu+8} Q${M} ${yu} ${M+8} ${yu} H${M+bw-8} Q${M+bw} ${yu} ${M+bw} ${yu+8} V${Z} Z" fill="${up}"/>`;
+ o+=`<line x1="0" x2="${w-R}" y1="${Z}" y2="${Z}" stroke="${mut}" stroke-width="1.5"/>`;
+ o+=t(x1,Z-12,"2025",ink,14,600)+t(x1,yd+26,"\u221214%",ink,sm?20:24,700);
+ o+=t(x2,Z+24,"2026",ink,14,600)+t(x2,Z+42,sm?"new site":"with the new site",ai,12.5,600)+t(x2,yu-12,"+6%",up,sm?20:24,700);
+ const xb=w-R+(sm?6:18);
+ o+=`<path d="M${xb-6} ${yu} H${xb} V${yd} H${xb-6}" fill="none" stroke="${mut}" stroke-width="1.5"/>`;
+ o+=t(xb+9,(yu+yd)/2,"20",ink,sm?20:26,700,"start")+t(xb+9,(yu+yd)/2+17,"points",mut,12.5,500,"start");
  return o});
-YR("f-y5",[["Aug",.79,97.1],["Sep",.70,108.0],["Oct",.64,94.9]].map(r=>[r[0],r[1],r[2].toFixed(1)]),0);
-YR("f-y6",[["Aug",1.41,64.6],["Sep",1.60,69.0],["Oct",1.59,65.1]].map(r=>[r[0],r[1],r[2].toFixed(1)]),1);
 chart("f-tr",(w,h)=>{const dim=css("--dim"),acc=css("--accent"),ai=css("--accent-ink"),line=css("--line"),mut=css("--muted"),sm=w<460;
  const L=sm?30:38,R=6,T=22,Bm=30,hi=2,Y=v=>T+(hi-v)/hi*(h-T-Bm),G=(w-L-R)/TB.length,bw=Math.min(26,G*.32);let o="";
  const t=(x,y,s,c,a,f,wt)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" fill="${c}" font-family="DM Sans,sans-serif" font-size="${f||12}" font-weight="${wt||400}">${s}</text>`;
